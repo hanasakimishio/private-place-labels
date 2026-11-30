@@ -1,0 +1,7 @@
+{
+  "name": "place-labels-media-template",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test-movie.mjs" },
+  "dependencies": { "mediabunny": "1.66.5" }
+}

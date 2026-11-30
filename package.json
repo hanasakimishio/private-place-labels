@@ -1,0 +1,15 @@
+{
+  "name": "private-place-labels",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Opt-in place labels for an existing app. Coordinates stay on the device.",
+  "engines": { "node": ">=24" },
+  "exports": {
+    "./match": "./src/match.mjs",
+    "./browser": "./src/browser.mjs",
+    "./server": "./server/handler.mjs"
+  },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}
