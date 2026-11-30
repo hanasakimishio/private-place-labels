@@ -1,12 +1,16 @@
 import { isPublicLabel, matchPlace, UNCERTAIN } from './match.mjs';
 
+function validScope(value) {
+  return typeof value === 'string' && /^[A-Za-z0-9_-]{8,128}$/.test(value);
+}
+
 export function createWebTransport(endpoint, scope, {
   origin = globalThis.location.origin,
   fetch: send = globalThis.fetch.bind(globalThis)
 } = {}) {
   const url = new URL(endpoint, origin);
   if (url.origin !== origin || url.username || url.password || url.search || url.hash ||
-      !/^[A-Za-z0-9_-]{8,128}$/.test(scope)) throw new TypeError('Expected a same-origin endpoint and opaque account scope.');
+      !validScope(scope)) throw new TypeError('Expected a same-origin endpoint and opaque account scope.');
   const base = url.href.replace(/\/$/, '');
   async function request(method, suffix = '', body) {
     const headers = { 'X-Place-Scope': scope };
@@ -47,7 +51,7 @@ export class PlaceSharing {
 
   constructor({ scope, transport, storage = globalThis.localStorage, position = currentPosition,
     visible = () => globalThis.document.visibilityState === 'visible' }) {
-    if (!/^[A-Za-z0-9_-]{8,128}$/.test(scope)) throw new TypeError('Supply an opaque account scope.');
+    if (!validScope(scope)) throw new TypeError('Supply an opaque account scope.');
     this.#key = 'place-labels/v1/' + scope;
     this.#storage = storage;
     this.#io = transport;

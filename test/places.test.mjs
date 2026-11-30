@@ -104,6 +104,10 @@ test('embedded browser client transmits only a label and ticket; manual mode nee
   assert.deepEqual(bodies.map(Object.keys),[['label','ticket'],['label','ticket']]);
   assert.deepEqual([...storage.values.values()],['on']);await c.disable();assert.equal((await transport.read()).status,'empty');
   assert.throws(()=>createWebTransport('https://other.example.invalid',scope,{origin}),/same-origin/);
+  for (const missingScope of [undefined, 123456789]) {
+    assert.throws(()=>createWebTransport('/place-labels',missingScope,{origin}),/scope/);
+    assert.throws(()=>new PlaceSharing({scope:missingScope,transport,storage}),/scope/);
+  }
 });
 test('offline withdrawal survives reopening without queuing a fix, and a late location callback cannot republish', async () => {
   const storage=memoryStorage(), sent=[];let offline=false, resolveFix, started;
